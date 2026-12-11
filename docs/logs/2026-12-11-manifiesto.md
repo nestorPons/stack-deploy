@@ -10,3 +10,4 @@
 - Verificado con `git ls-remote`: solo los dos primeros responden por HTTPS.
 - Solo `stack-docs` se documenta como integración MCP operativa; el resto queda
   como CLI hasta que implementen sus fases MCP.
+- Publicado en GitHub como repo público `nestorPons/stack-deploy`, rama `main`.

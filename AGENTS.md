@@ -5,6 +5,9 @@ en un sistema nuevo (equipo propio o de cliente). **Este repo no contiene
 código**: contiene el contrato de instalación, el estado real de cada
 componente y las reglas de integración MCP.
 
+- Repo: `https://github.com/nestorPons/stack-deploy`
+- Documento para LLM: `https://raw.githubusercontent.com/nestorPons/stack-deploy/main/AGENTS.md`
+
 Si este documento contradice el `README.md` o el código del componente, gana el
 componente: verifica y actualiza este fichero.
 
