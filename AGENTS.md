@@ -8,7 +8,7 @@ Desde **2026-12-14** todo vive en un solo repositorio: `stack-pyme`.
 > `README.md` o al código del componente, gana el componente.
 
 - Repo: `https://github.com/nestorPons/stack-pyme`
-- Manifiesto para LLM: `https://raw.githubusercontent.com/nestorPons/stack-pyme/main/tools/deploy/AGENTS.md`
+- Manifiesto para LLM: `tools/deploy/AGENTS.md` (repo privado: requiere acceso)
 - Producto: `stackpyme` (raíz del repo)
 - Herramientas: `tools/<nombre>`
 
