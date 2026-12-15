@@ -9,14 +9,16 @@ existen, dónde están y cómo se instalan. Este repo **no contiene código**.
 
 ## Catálogo
 
-| Repo | Qué resuelve | Binario | Lenguaje | Estado |
+| Repo | Qué resuelve | Binario | Lenguaje | Versión |
 |---|---|---|---|---|
-| [`stack-pyme`](https://github.com/nestorPons/stack-pyme) | Capa de inteligencia para pymes: correo, aprobaciones, agente | `stackpyme` | Go | producto en desarrollo |
-| [`stack-approvals`](https://github.com/nestorPons/stack-approvals) | Propuesta → decisión humana → token de un uso → auditoría | `stackapprovals` | Go | F0-F1 + librería |
-| [`stack-anonimizador`](https://github.com/nestorPons/stack-anonimizador) | Redactar PII antes del modelo y restaurarla después | `anonimizador` | Rust | 0.1.0 |
-| [`stack-bench`](https://github.com/nestorPons/stack-bench) | Velocidad, coste y capacidad de modelos, mismo suite | `stackbench` | Go | v1 |
-| [`stack-docs`](https://github.com/nestorPons/stack-docs) | Documentación indexada por proyecto y servidor MCP | `stackdocs` | Go | MVP (F1-F5) |
-| [`stack-memory`](https://github.com/nestorPons/stack-memory) | Memoria tipada: hechos, eventos y reglas | `mem` | Rust | F0 |
+| [`stack-pyme`](https://github.com/nestorPons/stack-pyme) | Capa de inteligencia para pymes: correo, aprobaciones, agente | `stackpyme` | Go | `v0.1.0` |
+| [`stack-approvals`](https://github.com/nestorPons/stack-approvals) | Propuesta → decisión humana → token de un uso → auditoría | `stackapprovals` | Go | `v0.1.0` |
+| [`stack-anonimizador`](https://github.com/nestorPons/stack-anonimizador) | Redactar PII antes del modelo y restaurarla después | `anonimizador` | Rust | `v0.1.0` |
+| [`stack-bench`](https://github.com/nestorPons/stack-bench) | Velocidad, coste y capacidad de modelos, misma suite | `stackbench` | Go | `v0.4.0` |
+| [`stack-docs`](https://github.com/nestorPons/stack-docs) | Documentación indexada por proyecto y servidor MCP | `stackdocs` | Go | `v0.8.0` |
+| [`stack-memory`](https://github.com/nestorPons/stack-memory) | Memoria tipada: hechos, eventos y reglas | `mem` | Rust | `v0.1.0` |
+
+Cada repo versiona por su cuenta: no hay versión común de la familia.
 
 ## Estado y rutas
 
