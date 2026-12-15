@@ -11,7 +11,7 @@ existen, dónde están y cómo se instalan. Este repo **no contiene código**.
 
 | Repo | Qué resuelve | Binario | Lenguaje | Versión |
 |---|---|---|---|---|
-| [`stack-assistant`](https://github.com/nestorPons/stack-assistant) | Capa para pymes: correo, clasificación, extracción, aprobación, ejecución e informe | `stackassistant` | Go | `v0.2.0` |
+| [`stack-assistant`](https://github.com/nestorPons/stack-assistant) | Capa para pymes: correo, clasificación, extracción, corpus, aprobación, ejecución e informe | `stackassistant` | Go | `v0.3.0` |
 | [`stack-approvals`](https://github.com/nestorPons/stack-approvals) | Propuesta → decisión humana → token de un uso → auditoría | `stackapprovals` | Go | `v0.1.1` |
 | [`stack-anonimizador`](https://github.com/nestorPons/stack-anonimizador) | Redactar PII antes del modelo y restaurarla después | `anonimizador` | Rust | `v0.1.0` |
 | [`stack-bench`](https://github.com/nestorPons/stack-bench) | Velocidad, coste y capacidad de modelos, misma suite | `stackbench` | Go | `v0.4.0` |
