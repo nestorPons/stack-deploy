@@ -1,135 +1,78 @@
-# stack-pyme — manifiesto de instalación
+# stack-deploy — índice e instalación de la familia `stack-*`
 
-Punto de entrada para que un agente instale e integre la familia `stack-*`.
-Desde **2026-12-14** todo vive en un solo repositorio: `stack-pyme`.
+Punto de entrada único para que **una persona o un LLM** sepa qué herramientas
+existen, dónde están y cómo se instalan. Este repo **no contiene código**.
 
-> Este directorio no contiene código: es el contrato de instalación, el estado
-> real de cada componente y las reglas de integración MCP. Si contradice al
-> `README.md` o al código del componente, gana el componente.
+- Repo: `https://github.com/nestorPons/stack-deploy`
+- Uso previsto: «instala `stack-docs` en este proyecto», «mide estos modelos con
+  `stack-bench`», «monta `stack-pyme` en el VPS».
 
-- Repo: `https://github.com/nestorPons/stack-pyme`
-- Manifiesto para LLM: `tools/deploy/AGENTS.md` (repo privado: requiere acceso)
-- Producto: `stackpyme` (raíz del repo)
-- Herramientas: `tools/<nombre>`
+## Catálogo
 
-## Cómo usarlo (agente)
-
-1. Confirmar sistema operativo, arquitectura y **qué perfil** se instala
-   (`bundle/profiles/`). No instalar todo por defecto.
-2. Clonar el monorepo y comprobar prerequisitos.
-3. `make build` (Go) y `make rust` solo si el perfil lo pide.
-4. Instalar binarios en `~/.local/bin`.
-5. Integrar MCP **solo** si la tabla de estado lo permite.
-6. Ejecutar `stackpyme doctor --tenant <slug>` y los `doctor` de cada pieza.
-7. Reportar: instalado, no instalado, pasos manuales pendientes.
-
-## Estado real (2026-12-14)
-
-| Componente | Ruta | Binario | Estado | MCP |
+| Repo | Qué resuelve | Binario | Lenguaje | Estado |
 |---|---|---|---|---|
-| `stackpyme` | `cmd/stackpyme` | `stackpyme` | `init`, `doctor`, bucle, aprobación y correo IMAP (solo lectura) | no |
-| `stack-approvals` | `tools/approvals` | `stackapprovals` | F0-F1 + librería (`pkg/model`, `pkg/store`) | no (F3) |
-| `stack-anonymizer` | `tools/anonymizer` | `anonimizador` | 0.1.0 | proxy HTTP |
-| `stack-bench` | `tools/bench` | `stackbench` | v1 | no (F4) |
-| `stack-docs` | `tools/docs` | `stackdocs` | MVP (F1-F5) | **sí**, 10 tools |
-| `stack-memory` | `tools/memory` | `mem` | F0 | no (F4) |
-| `stack-deploy` | `tools/deploy` | — | este manifiesto | — |
+| [`stack-pyme`](https://github.com/nestorPons/stack-pyme) | Capa de inteligencia para pymes: correo, aprobaciones, agente | `stackpyme` | Go | producto en desarrollo |
+| [`stack-approvals`](https://github.com/nestorPons/stack-approvals) | Propuesta → decisión humana → token de un uso → auditoría | `stackapprovals` | Go | F0-F1 + librería |
+| [`stack-anonimizador`](https://github.com/nestorPons/stack-anonimizador) | Redactar PII antes del modelo y restaurarla después | `anonimizador` | Rust | 0.1.0 |
+| [`stack-bench`](https://github.com/nestorPons/stack-bench) | Velocidad, coste y capacidad de modelos, mismo suite | `stackbench` | Go | v1 |
+| [`stack-docs`](https://github.com/nestorPons/stack-docs) | Documentación indexada por proyecto y servidor MCP | `stackdocs` | Go | MVP (F1-F5) |
+| [`stack-memory`](https://github.com/nestorPons/stack-memory) | Memoria tipada: hechos, eventos y reglas | `mem` | Rust | F0 |
 
-## Convención cerrada
+## Estado y rutas
 
-| Elemento | Regla | Excepciones |
+| Repo | Estado en disco | Se integra por |
 |---|---|---|
-| Directorio | `tools/<herramienta>` | producto en la raíz |
-| Ejecutable | `stackpyme`, `stack<herramienta>` | `anonimizador`, `mem` |
-| Estado oculto | `.stack<herramienta>/` | `stackpyme`: `~/.local/share/stack-pyme/tenants/<slug>/` |
-| Base de datos | una por herramienta | el producto no comparte base con las piezas |
+| `stack-pyme` | `$STACKPYME_HOME/tenants/<slug>/` | CLI |
+| `stack-approvals` | `.stackapprovals/` en el proyecto | CLI y librería Go |
+| `stack-docs` | `.stackdocs/` en el proyecto | CLI y **MCP** |
+| `stack-bench` | `.stackbench/` en el proyecto | CLI |
+| `stack-memory` | `~/.local/share/stack-memory/` | CLI |
+| `stack-anonimizador` | sin estado persistente | proxy HTTP local |
 
-- Un binario por herramienta; sin base de datos compartida.
-- Local-first, loopback, sin telemetría ni servicios externos obligatorios.
-- Un módulo Go por herramienta (`go.work` en la raíz), Rust aparte.
+## Instalación
 
-## Prerequisitos
+Requisitos: Linux, `git`, `make`; **Go 1.27.1+** para las piezas Go y **Rust
+stable** para las de Rust. `~/.local/bin` en `PATH`.
 
-- Linux x86_64 (probado). `git`, `make`, `curl`, `sha256sum`.
-- **Go 1.27.1+** para `stackpyme`, `stack-docs`, `stack-approvals` y `stack-bench`.
-- **Rust stable** para `stack-anonymizer` y `stack-memory`.
-- `~/.local/bin` en `PATH`.
-- Sin cgo, sin Node ni Python para el núcleo de la familia.
+```bash
+# Go
+git clone git@github.com:nestorPons/stack-docs.git && cd stack-docs && make install
+
+# Rust
+git clone git@github.com:nestorPons/stack-anonimizador.git && cd stack-anonimizador
+cargo build --release && install -m755 target/release/anonimizador ~/.local/bin/
+```
+
+`stack-pyme` importa el paquete de `stack-approvals` con `replace`, así que
+**ambos deben estar clonados al lado**:
 
 ```bash
 git clone git@github.com:nestorPons/stack-pyme.git
-cd stack-pyme
-make build          # producto + herramientas Go → bin/
-make rust           # solo si el perfil lo pide
-make test
+git clone git@github.com:nestorPons/stack-approvals.git   # mismo directorio padre
+cd stack-pyme && make build        # → bin/stackpyme
 ```
 
-## Instalación por componente
+## Recetas para un LLM
 
-```bash
-# producto
-./bin/stackpyme init --tenant <slug>
-./bin/stackpyme doctor --tenant <slug>
+| Petición | Qué hacer |
+|---|---|
+| «Documenta este repositorio para que un agente lo entienda» | Instalar `stack-docs`, `stackdocs init`, `stackdocs index`, registrar MCP |
+| «Mide este modelo contra el que ya uso» | Instalar `stack-bench`, `stackbench init`, editar `config.yaml`, `stackbench run` |
+| «Que el agente no escriba sin que yo lo apruebe» | Instalar `stack-approvals`, `stackapprovals init`, integrar por CLI |
+| «No quiero que mis datos salgan a un LLM» | Instalar `stack-anonimizador`, apuntar la `baseURL` al proxy |
+| «Quiero que recuerde hechos entre sesiones» | `stack-memory` (F0: solo `doctor`) |
+| «Monta la capa de IA de una pyme» | Instalar `stack-pyme` + `stack-approvals` + `stack-anonimizador` |
 
-# approvals (por proyecto donde escriba el agente)
-cd /ruta/al/proyecto && stackapprovals init && stackapprovals doctor
+## Reglas
 
-# bench
-cd /ruta/al/proyecto && stackbench init && stackbench doctor
-
-# docs
-cd /ruta/al/proyecto && stackdocs init --name "…" && stackdocs index && stackdocs doctor
-
-# anonymizer
-cp tools/anonymizer/config.example.toml config.toml && anonimizador --config config.toml
-curl -fsS http://127.0.0.1:8787/health
-
-# memory (F0: solo doctor/embed-test)
-mem doctor
-```
-
-## Integración MCP (reglas comunes)
-
-- Forma canónica: `mcp.servers.<clave>`; no mezclar con `mcp.<clave>`.
-- Servidor `stdio`; `protocol: "legacy"` en servidores sin negociación reciente.
-- `disabled: true` en `mcp.servers`; `enabled` es de la forma antigua.
-- Sin `cwd` el servidor corre en el workspace actual: correcto para bases por proyecto.
-- Si el binario no está en el `PATH` del harness, usar ruta absoluta.
-- Nunca secretos en `opencode.json`; usar `environment`.
-- Verificar con `opencode mcp list`.
-
-## Checklist de aceptación
-
-- [ ] `stackpyme doctor --tenant <slug>` sin fallos.
-- [ ] `stackdocs doctor` sin fallos y `opencode mcp list` con `stackdocs` connected.
-- [ ] Si hay anonymizer: `/health` responde y la `baseURL` apunta al proxy.
-- [ ] Si hay approvals/bench/memory: `doctor` limpio y **sin** entrada MCP.
-- [ ] Estados sensibles fuera de git: `.stackapprovals/`, `.stackbench/`,
-      `config.toml`, `.env`, `~/.local/share/stack-pyme/`.
-
-## Errores frecuentes
-
-| Síntoma | Causa | Arreglo |
-|---|---|---|
-| MCP no arranca | binario fuera del `PATH` del GUI | ruta absoluta en `command` |
-| `go: requires go >= 1.27` | toolchain antigua | actualizar Go |
-| `no Go files in ./cmd/...` | binario no construido | `make tools` |
-| `anonimizador` no responde | puerto ocupado | revisar `config.toml` y `/health` |
-| `tenant ya existe` | config previa | `--force` solo si se quiere reiniciar |
-| MCP de approvals/bench/memory | no implementado | usar CLI |
-
-## Límites de la familia
-
-- No ejecutar acciones de negocio sin aprobación humana.
-- No exponer servicios en `0.0.0.0`; todo local por defecto.
-- No crear GitHub Actions: releases manuales.
-- No duplicar documentación de componentes aquí: enlazar su README.
-- No presentar un plan como funcionalidad: manda la columna «Estado».
-- `opencode-rag`, `sessions-control` y `sftui` no son `stack-*`.
+- No instalar todo por defecto: cada repo resuelve un problema.
+- Verificar siempre con el `doctor` de cada pieza antes de darla por instalada.
+- Secretos por variable de entorno; nunca en `opencode.json` ni en un repo.
+- Si un repo es privado, clonar por SSH.
+- No duplicar aquí la documentación de cada pieza: este repo solo indexa.
 
 ## Mantenimiento
 
-- Actualizar la tabla «Estado real» y la fecha al cambiar de fase.
-- Registrar cada cambio en `docs/logs/AAAA-MM-DD-tema.md` (este repo usa
-  StackDocs en `tools/docs`).
-- Español, tablas y bullets; sin tutoriales largos.
+- Actualizar el catálogo cuando cambie una ruta, un binario o un estado.
+- Registrar cambios en `docs/logs/AAAA-MM-DD-tema.md`.
+- Español, tablas y bullets.
