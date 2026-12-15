@@ -27,7 +27,7 @@ Desde **2026-12-14** todo vive en un solo repositorio: `stack-pyme`.
 
 | Componente | Ruta | Binario | Estado | MCP |
 |---|---|---|---|---|
-| `stackpyme` | `cmd/stackpyme` | `stackpyme` | `init`, `doctor`, bucle y ciclo de aprobación | no |
+| `stackpyme` | `cmd/stackpyme` | `stackpyme` | `init`, `doctor`, bucle, aprobación y correo IMAP (solo lectura) | no |
 | `stack-approvals` | `tools/approvals` | `stackapprovals` | F0-F1 + librería (`pkg/model`, `pkg/store`) | no (F3) |
 | `stack-anonymizer` | `tools/anonymizer` | `anonimizador` | 0.1.0 | proxy HTTP |
 | `stack-bench` | `tools/bench` | `stackbench` | v1 | no (F4) |
