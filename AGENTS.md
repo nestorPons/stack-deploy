@@ -5,13 +5,13 @@ existen, dónde están y cómo se instalan. Este repo **no contiene código**.
 
 - Repo: `https://github.com/nestorPons/stack-deploy`
 - Uso previsto: «instala `stack-docs` en este proyecto», «mide estos modelos con
-  `stack-bench`», «monta `stack-pyme` en el VPS».
+  `stack-bench`», «monta `stack-assistant` en el VPS».
 
 ## Catálogo
 
 | Repo | Qué resuelve | Binario | Lenguaje | Versión |
 |---|---|---|---|---|
-| [`stack-pyme`](https://github.com/nestorPons/stack-pyme) | Capa de inteligencia para pymes: correo, aprobaciones, agente | `stackpyme` | Go | `v0.1.0` |
+| [`stack-assistant`](https://github.com/nestorPons/stack-assistant) | Capa para pymes: correo, clasificación, extracción, aprobación, ejecución e informe | `stackassistant` | Go | `v0.2.0` |
 | [`stack-approvals`](https://github.com/nestorPons/stack-approvals) | Propuesta → decisión humana → token de un uso → auditoría | `stackapprovals` | Go | `v0.1.0` |
 | [`stack-anonimizador`](https://github.com/nestorPons/stack-anonimizador) | Redactar PII antes del modelo y restaurarla después | `anonimizador` | Rust | `v0.1.0` |
 | [`stack-bench`](https://github.com/nestorPons/stack-bench) | Velocidad, coste y capacidad de modelos, misma suite | `stackbench` | Go | `v0.4.0` |
@@ -24,7 +24,7 @@ Cada repo versiona por su cuenta: no hay versión común de la familia.
 
 | Repo | Estado en disco | Se integra por |
 |---|---|---|
-| `stack-pyme` | `$STACKPYME_HOME/tenants/<slug>/` | CLI |
+| `stack-assistant` | `$STACKASSISTANT_HOME/tenants/<slug>/` | CLI |
 | `stack-approvals` | `.stackapprovals/` en el proyecto | CLI y librería Go |
 | `stack-docs` | `.stackdocs/` en el proyecto | CLI y **MCP** |
 | `stack-bench` | `.stackbench/` en el proyecto | CLI |
@@ -45,13 +45,13 @@ git clone git@github.com:nestorPons/stack-anonimizador.git && cd stack-anonimiza
 cargo build --release && install -m755 target/release/anonimizador ~/.local/bin/
 ```
 
-`stack-pyme` importa el paquete de `stack-approvals` con `replace`, así que
+`stack-assistant` importa el paquete de `stack-approvals` con `replace`, así que
 **ambos deben estar clonados al lado**:
 
 ```bash
-git clone git@github.com:nestorPons/stack-pyme.git
+git clone git@github.com:nestorPons/stack-assistant.git
 git clone git@github.com:nestorPons/stack-approvals.git   # mismo directorio padre
-cd stack-pyme && make build        # → bin/stackpyme
+cd stack-assistant && make build        # → bin/stackassistant
 ```
 
 ## Recetas para un LLM
@@ -63,7 +63,7 @@ cd stack-pyme && make build        # → bin/stackpyme
 | «Que el agente no escriba sin que yo lo apruebe» | Instalar `stack-approvals`, `stackapprovals init`, integrar por CLI |
 | «No quiero que mis datos salgan a un LLM» | Instalar `stack-anonimizador`, apuntar la `baseURL` al proxy |
 | «Quiero que recuerde hechos entre sesiones» | `stack-memory` (F0: solo `doctor`) |
-| «Monta la capa de IA de una pyme» | Instalar `stack-pyme` + `stack-approvals` + `stack-anonimizador` |
+| «Monta la capa de IA de una pyme» | Instalar `stack-assistant` + `stack-approvals` + `stack-anonimizador` |
 
 ## Reglas
 

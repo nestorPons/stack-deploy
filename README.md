@@ -8,7 +8,7 @@
 
 | Repo | Para qué |
 |---|---|
-| `stack-pyme` | Capa de inteligencia para pymes |
+| `stack-assistant` | Capa de inteligencia para pymes |
 | `stack-approvals` | Aprobación humana antes de escribir |
 | `stack-anonimizador` | PII fuera de los prompts |
 | `stack-bench` | Benchmarks de modelos |
